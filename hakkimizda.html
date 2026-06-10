@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXEM | Hakkımızda</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #0B1221; --dark: #131E2F; --card: #1A2535;
+  --gold: #C9A84C; --gold-light: #E2C47A;
+  --white: #F5F3EF; --muted: #8A9BB0;
+  --border: rgba(201,168,76,0.2);
+}
+html { scroll-behavior: smooth; }
+body { background: var(--navy); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.6; overflow-x: hidden; }
+
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 72px; background: rgba(11,18,33,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+.nav-logo { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--white); letter-spacing: 0.04em; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo span { color: var(--gold); }
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--gold); }
+.nav-cta { background: var(--gold); color: var(--navy); border: none; padding: 10px 24px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; text-decoration: none; }
+.nav-cta:hover { background: var(--gold-light); }
+
+/* HERO */
+.about-hero { position: relative; min-height: 520px; display: flex; align-items: center; overflow: hidden; }
+.about-hero-bg { position: absolute; inset: 0; background: linear-gradient(to right, rgba(11,18,33,0.95) 50%, rgba(11,18,33,0.5) 100%), url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1400&q=80') center/cover no-repeat; }
+.about-hero-content { position: relative; max-width: 1200px; margin: 0 auto; padding: 140px 48px 80px; }
+.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+.eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); }
+.about-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 5vw, 64px); font-weight: 700; line-height: 1.1; max-width: 560px; }
+.about-hero h1 em { font-style: italic; color: var(--gold); }
+
+/* STATS BAND */
+.stats-band { background: var(--dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.stats-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: repeat(4, 1fr); }
+.stat-item { padding: 40px 32px; border-right: 1px solid var(--border); text-align: center; }
+.stat-item:last-child { border-right: none; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 8px; }
+.stat-label { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+/* STORY */
+.story { max-width: 1200px; margin: 0 auto; padding: 100px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.story-img { position: relative; }
+.story-img img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+.story-img-accent { position: absolute; bottom: -24px; right: -24px; width: 180px; height: 180px; background: var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.story-img-accent .num { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 700; color: var(--navy); line-height: 1; }
+.story-img-accent .lbl { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); opacity: 0.7; }
+.story-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3vw, 40px); font-weight: 600; line-height: 1.2; margin-bottom: 24px; }
+.story-text p { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--muted); line-height: 1.9; margin-bottom: 16px; }
+.btn-primary { display: inline-block; background: var(--gold); color: var(--navy); border: none; padding: 14px 32px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; text-decoration: none; margin-top: 8px; }
+.btn-primary:hover { background: var(--gold-light); }
+
+/* VALUES */
+.values { background: var(--dark); border-top: 1px solid var(--border); padding: 100px 48px; }
+.values-inner { max-width: 1200px; margin: 0 auto; }
+.section-head { margin-bottom: 60px; }
+.section-head h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3.5vw, 44px); font-weight: 600; line-height: 1.2; max-width: 480px; }
+.values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.value-card { background: var(--card); padding: 40px 32px; border-top: 2px solid transparent; transition: border-color 0.3s; }
+.value-card:hover { border-top-color: var(--gold); }
+.value-icon { width: 52px; height: 52px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: var(--gold); font-size: 22px; }
+.value-title { font-weight: 700; font-size: 16px; margin-bottom: 12px; }
+.value-text { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--muted); line-height: 1.9; }
+
+/* TEAM */
+.team { max-width: 1200px; margin: 0 auto; padding: 100px 48px; }
+.team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; }
+.member-card { background: var(--card); overflow: hidden; }
+.member-img { aspect-ratio: 3/4; overflow: hidden; }
+.member-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; display: block; }
+.member-card:hover .member-img img { transform: scale(1.04); }
+.member-info { padding: 20px 20px 24px; }
+.member-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+.member-role { color: var(--gold); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+.member-socials { display: flex; gap: 12px; }
+.member-socials a { color: var(--muted); font-size: 16px; transition: color 0.2s; }
+.member-socials a:hover { color: var(--gold); }
+
+/* WA */
+.wa-btn { position: fixed; bottom: 32px; right: 32px; z-index: 999; width: 56px; height: 56px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,0.4); transition: transform 0.2s, box-shadow 0.2s; }
+.wa-btn:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.55); }
+.wa-btn svg { width: 28px; height: 28px; fill: #fff; }
+
+footer { background: #070E1A; border-top: 1px solid var(--border); padding: 64px 48px 32px; }
+.footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+.footer-brand { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; margin-bottom: 16px; }
+.footer-brand span { color: var(--gold); }
+.footer-desc { color: var(--muted); font-size: 13px; line-height: 1.8; max-width: 260px; }
+.footer-heading { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+.footer-links a:hover { color: var(--white); }
+.footer-bottom { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; }
+.footer-copy { color: var(--muted); font-size: 12px; }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html" class="nav-logo">
+    <i class="ph-bold ph-buildings" style="font-size:22px; color:var(--gold);"></i>
+    LUX<span>EM</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Ana Sayfa</a></li>
+    <li><a href="../portfoy/portfoy.html">Portföy</a></li>
+    <li><a href="hakkimizda.html" class="active">Hakkımızda</a></li>
+    <li><a href="../iletisim/iletisim.html">İletişim</a></li>
+  </ul>
+  <a href="../iletisim/iletisim.html" class="nav-cta">Randevu Al</a>
+</nav>
+
+<!-- HERO -->
+<section class="about-hero">
+  <div class="about-hero-bg"></div>
+  <div class="about-hero-content reveal">
+    <p class="eyebrow">Biz Kimiz</p>
+    <h1>İstanbul'un <em>Güvenilir</em> Gayrimenkul Partneri</h1>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <div class="stat-num">18</div>
+      <div class="stat-label">Yıl Deneyim</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">2.4K</div>
+      <div class="stat-label">Satılan Mülk</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">İş Ortağı</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Müşteri Memnuniyeti</div>
+    </div>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story">
+  <div class="story-img reveal">
+    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80" alt="Ofisimiz">
+    <div class="story-img-accent">
+      <span class="num">18</span>
+      <span class="lbl">Yıl<br>Deneyim</span>
+    </div>
+  </div>
+  <div class="story-text reveal">
+    <p class="eyebrow">Hikayemiz</p>
+    <h2>2006'dan Bu Yana İstanbul'un En İyi Adreslerinde</h2>
+    <p>LUXEM Gayrimenkul, 2006 yılında İstanbul'da kurulmuş olup bugün Türkiye'nin en prestijli emlak danışmanlık firmalarından biri haline gelmiştir. Yolculuğumuz, müşterilerimizin hayallerini gerçeğe dönüştürme tutkusuyla başladı.</p>
+    <p>Ekibimiz; deneyimli danışmanlar, hukuki uzmanlar ve finansal analistlerden oluşmaktadır. Her mülkü titizlikle seçiyor, her müşteriyi özenle dinliyoruz.</p>
+    <a href="../iletisim/iletisim.html" class="btn-primary">Bizimle İletişime Geçin</a>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values">
+  <div class="values-inner">
+    <div class="section-head reveal">
+      <p class="eyebrow">Değerlerimiz</p>
+      <h2>Her Adımda Sizi Önce Düşünüyoruz</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <div class="value-icon"><i class="ph-bold ph-shield-check"></i></div>
+        <div class="value-title">Güven</div>
+        <p class="value-text">Tüm işlemlerimizde tam şeffaflık ilkesiyle hareket eder, müşterilerimizin güvenini her şeyin üzerinde tutarız.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon"><i class="ph-bold ph-star"></i></div>
+        <div class="value-title">Mükemmellik</div>
+        <p class="value-text">Sunduğumuz her hizmette en yüksek standartları hedefler, detaylara büyük önem veririz.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon"><i class="ph-bold ph-handshake"></i></div>
+        <div class="value-title">Ortaklık</div>
+        <p class="value-text">Müşterilerimizi yalnızca alıcı ya da satıcı olarak değil, uzun vadeli iş ortakları olarak görürüz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team">
+  <div class="reveal">
+    <p class="eyebrow">Ekibimiz</p>
+    <h2 style="font-family:'Playfair Display',serif; font-size:clamp(28px,3.5vw,44px); font-weight:600; line-height:1.2; max-width:480px;">Uzman Danışmanlarımızla Tanışın</h2>
+  </div>
+  <div class="team-grid">
+    <div class="member-card reveal">
+      <div class="member-img"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80" alt="Kemal Arslan"></div>
+      <div class="member-info">
+        <div class="member-name">Kemal Arslan</div>
+        <div class="member-role">Genel Müdür</div>
+        <div class="member-socials">
+          <a href="#"><i class="ph ph-linkedin-logo"></i></a>
+          <a href="#"><i class="ph ph-envelope"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="member-card reveal">
+      <div class="member-img"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt="Ayşe Demir"></div>
+      <div class="member-info">
+        <div class="member-name">Ayşe Demir</div>
+        <div class="member-role">Kıdemli Danışman</div>
+        <div class="member-socials">
+          <a href="#"><i class="ph ph-linkedin-logo"></i></a>
+          <a href="#"><i class="ph ph-envelope"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="member-card reveal">
+      <div class="member-img"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80" alt="Murat Yıldız"></div>
+      <div class="member-info">
+        <div class="member-name">Murat Yıldız</div>
+        <div class="member-role">Yatırım Uzmanı</div>
+        <div class="member-socials">
+          <a href="#"><i class="ph ph-linkedin-logo"></i></a>
+          <a href="#"><i class="ph ph-envelope"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="member-card reveal">
+      <div class="member-img"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80" alt="Selin Kaya"></div>
+      <div class="member-info">
+        <div class="member-name">Selin Kaya</div>
+        <div class="member-role">Hukuk Danışmanı</div>
+        <div class="member-socials">
+          <a href="#"><i class="ph ph-linkedin-logo"></i></a>
+          <a href="#"><i class="ph ph-envelope"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WA -->
+<a href="https://wa.me/905315976019" target="_blank" class="wa-btn" title="WhatsApp ile iletişime geçin">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">LUX<span>EM</span></div>
+      <p class="footer-desc">İstanbul'un en prestijli gayrimenkul danışmanlık şirketi olarak 18 yıldır müşterilerimize hizmet veriyoruz.</p>
+    </div>
+    <div>
+      <p class="footer-heading">Hızlı Erişim</p>
+      <ul class="footer-links">
+        <li><a href="../index.html">Ana Sayfa</a></li>
+        <li><a href="../portfoy/portfoy.html">Portföy</a></li>
+        <li><a href="hakkimizda.html">Hakkımızda</a></li>
+        <li><a href="../iletisim/iletisim.html">İletişim</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-heading">Hizmetler</p>
+      <ul class="footer-links">
+        <li><a href="#">Konut Satışı</a></li>
+        <li><a href="#">Ticari Mülk</a></li>
+        <li><a href="#">Kiralama</a></li>
+        <li><a href="#">Yatırım Danışmanlığı</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-heading">İletişim</p>
+      <ul class="footer-links">
+        <li><a href="#"><i class="ph ph-map-pin" style="color:var(--gold); margin-right:8px;"></i>Beşiktaş, İstanbul</a></li>
+        <li><a href="#"><i class="ph ph-phone" style="color:var(--gold); margin-right:8px;"></i>+90 212 000 00 00</a></li>
+        <li><a href="#"><i class="ph ph-envelope" style="color:var(--gold); margin-right:8px;"></i>info@luxem.com.tr</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 LUXEM Gayrimenkul. Tüm hakları saklıdır.</p>
+    <p class="footer-copy">Gizlilik Politikası · Kullanım Koşulları</p>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

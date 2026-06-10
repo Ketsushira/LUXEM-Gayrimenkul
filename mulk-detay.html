@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXEM | Boğaz Manzaralı Villa</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #0B1221; --dark: #131E2F; --card: #1A2535;
+  --gold: #C9A84C; --gold-light: #E2C47A;
+  --white: #F5F3EF; --muted: #8A9BB0;
+  --border: rgba(201,168,76,0.2);
+}
+html { scroll-behavior: smooth; }
+body { background: var(--navy); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.6; overflow-x: hidden; }
+
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 72px; background: rgba(11,18,33,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+.nav-logo { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--white); letter-spacing: 0.04em; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo span { color: var(--gold); }
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; font-family: 'DM Sans', sans-serif; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(--gold); }
+.nav-cta { background: var(--gold); color: var(--navy); border: none; padding: 10px 24px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; text-decoration: none; }
+.nav-cta:hover { background: var(--gold-light); }
+
+/* GALLERY */
+.gallery { margin-top: 72px; display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 320px 320px; gap: 3px; }
+.gallery-main { grid-row: 1 / 3; overflow: hidden; position: relative; }
+.gallery-main img { width: 100%; height: 100%; object-fit: cover; }
+.gallery-thumb { overflow: hidden; }
+.gallery-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.gallery-thumb:hover img { transform: scale(1.04); }
+.gallery-count { position: absolute; bottom: 20px; right: 20px; background: rgba(11,18,33,0.85); border: 1px solid var(--border); padding: 8px 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer; }
+.gallery-count:hover { border-color: var(--gold); color: var(--gold); }
+
+/* BREADCRUMB */
+.breadcrumb { max-width: 1200px; margin: 0 auto; padding: 24px 48px 0; display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+.breadcrumb a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.breadcrumb a:hover { color: var(--gold); }
+.breadcrumb span { color: var(--gold); }
+
+/* DETAIL LAYOUT */
+.detail-wrap { max-width: 1200px; margin: 0 auto; padding: 32px 48px 80px; display: grid; grid-template-columns: 1fr 380px; gap: 48px; align-items: start; }
+
+/* LEFT */
+.detail-badge { display: inline-block; background: var(--gold); color: var(--navy); font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 4px 12px; margin-bottom: 16px; }
+.detail-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 46px); font-weight: 700; line-height: 1.1; margin-bottom: 12px; }
+.detail-loc { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+.detail-loc i { color: var(--gold); }
+
+.specs-row { display: flex; gap: 32px; padding: 24px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 40px; }
+.spec-item { display: flex; flex-direction: column; gap: 4px; }
+.spec-item i { color: var(--gold); font-size: 20px; margin-bottom: 4px; }
+.spec-val { font-weight: 600; font-size: 16px; }
+.spec-key { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+.section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+.section-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+
+.detail-desc { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 400; color: var(--muted); line-height: 1.9; margin-bottom: 48px; }
+
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 48px; }
+.feat-tag { background: var(--card); border: 1px solid var(--border); padding: 12px 16px; font-size: 13px; display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.feat-tag i { color: var(--gold); font-size: 16px; }
+
+/* RIGHT — STICKY CARD */
+.sticky-card { position: sticky; top: 96px; background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--gold); padding: 32px; }
+.card-price { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: var(--gold); margin-bottom: 4px; }
+.card-sub { color: var(--muted); font-size: 12px; margin-bottom: 28px; }
+.card-divider { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+.card-form label { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.card-form input, .card-form textarea { width: 100%; background: var(--navy); border: 1px solid var(--border); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 14px; padding: 12px 14px; margin-bottom: 16px; outline: none; transition: border-color 0.2s; resize: none; }
+.card-form input:focus, .card-form textarea:focus { border-color: var(--gold); }
+.btn-primary { background: var(--gold); color: var(--navy); border: none; padding: 14px 32px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; width: 100%; margin-bottom: 12px; }
+.btn-primary:hover { background: var(--gold-light); }
+.btn-wa { background: #25D366; color: #fff; border: none; padding: 14px 32px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; }
+.btn-wa:hover { background: #1ebe5a; }
+.card-agent { display: flex; align-items: center; gap: 14px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+.agent-avatar { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--border); overflow: hidden; }
+.agent-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.agent-name { font-weight: 600; font-size: 14px; }
+.agent-role { color: var(--muted); font-size: 12px; }
+
+/* WHATSAPP */
+.wa-btn { position: fixed; bottom: 32px; right: 32px; z-index: 999; width: 56px; height: 56px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,0.4); transition: transform 0.2s, box-shadow 0.2s; }
+.wa-btn:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.55); }
+.wa-btn svg { width: 28px; height: 28px; fill: #fff; }
+
+footer { background: #070E1A; border-top: 1px solid var(--border); padding: 64px 48px 32px; }
+.footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+.footer-brand { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; margin-bottom: 16px; }
+.footer-brand span { color: var(--gold); }
+.footer-desc { color: var(--muted); font-size: 13px; line-height: 1.8; max-width: 260px; }
+.footer-heading { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+.footer-links a:hover { color: var(--white); }
+.footer-bottom { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+.footer-copy { color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html" class="nav-logo">
+    <i class="ph-bold ph-buildings" style="font-size:22px; color:var(--gold);"></i>
+    LUX<span>EM</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Ana Sayfa</a></li>
+    <li><a href="../portfoy/portfoy.html">Portföy</a></li>
+    <li><a href="../hakkimizda/hakkimizda.html">Hakkımızda</a></li>
+    <li><a href="../iletisim/iletisim.html">İletişim</a></li>
+  </ul>
+  <a href="../iletisim/iletisim.html" class="nav-cta">Randevu Al</a>
+</nav>
+
+<!-- GALLERY -->
+<div class="gallery">
+  <div class="gallery-main">
+    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=85" alt="Ana Görsel">
+    <div class="gallery-count">+ 12 Fotoğraf</div>
+  </div>
+  <div class="gallery-thumb"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=700&q=80" alt="İç Mekan"></div>
+  <div class="gallery-thumb"><img src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=700&q=80" alt="Bahçe"></div>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="../index.html">Ana Sayfa</a>
+  <i class="ph ph-caret-right" style="font-size:11px;"></i>
+  <a href="../portfoy/portfoy.html">Portföy</a>
+  <i class="ph ph-caret-right" style="font-size:11px;"></i>
+  <span>Boğaz Manzaralı Villa</span>
+</div>
+
+<!-- DETAIL -->
+<div class="detail-wrap">
+  <div>
+    <span class="detail-badge">Satılık</span>
+    <h1 class="detail-title">Boğaz Manzaralı Villa</h1>
+    <div class="detail-loc"><i class="ph-bold ph-map-pin"></i> Beşiktaş, İstanbul</div>
+
+    <div class="specs-row">
+      <div class="spec-item">
+        <i class="ph-bold ph-bed"></i>
+        <span class="spec-val">4+1</span>
+        <span class="spec-key">Oda</span>
+      </div>
+      <div class="spec-item">
+        <i class="ph-bold ph-bathtub"></i>
+        <span class="spec-val">3</span>
+        <span class="spec-key">Banyo</span>
+      </div>
+      <div class="spec-item">
+        <i class="ph-bold ph-arrows-out"></i>
+        <span class="spec-val">320 m²</span>
+        <span class="spec-key">Brüt Alan</span>
+      </div>
+      <div class="spec-item">
+        <i class="ph-bold ph-car"></i>
+        <span class="spec-val">2</span>
+        <span class="spec-key">Otopark</span>
+      </div>
+      <div class="spec-item">
+        <i class="ph-bold ph-calendar-blank"></i>
+        <span class="spec-val">2018</span>
+        <span class="spec-key">Yapım Yılı</span>
+      </div>
+      <div class="spec-item">
+        <i class="ph-bold ph-stairs"></i>
+        <span class="spec-val">3</span>
+        <span class="spec-key">Kat</span>
+      </div>
+    </div>
+
+    <p class="section-label">Mülk Hakkında</p>
+    <p class="detail-desc">
+      Beşiktaş'ın kalbinde, Boğaz manzarasına hakim bu özel villa, lüks ve konforu bir arada sunuyor. Geniş terastan İstanbul Boğazı'nın büyüleyici manzarasını izleyebileceğiniz bu mülk; modern mimarisi, yüksek kaliteli malzemeleri ve akıllı ev sistemleriyle fark yaratıyor. Zemin katta geniş açık plan mutfak ve yaşam alanı, üst katlarda dört büyük yatak odası ve özel balkonlar bulunmaktadır.
+    </p>
+
+    <p class="section-label">Özellikler</p>
+    <div class="features-grid">
+      <div class="feat-tag"><i class="ph ph-waves"></i> Boğaz Manzarası</div>
+      <div class="feat-tag"><i class="ph ph-swimming-pool"></i> Özel Havuz</div>
+      <div class="feat-tag"><i class="ph ph-wifi-high"></i> Akıllı Ev</div>
+      <div class="feat-tag"><i class="ph ph-thermometer"></i> Yerden Isıtma</div>
+      <div class="feat-tag"><i class="ph ph-tree"></i> Özel Bahçe</div>
+      <div class="feat-tag"><i class="ph ph-shield-check"></i> 7/24 Güvenlik</div>
+      <div class="feat-tag"><i class="ph ph-elevator"></i> Asansör</div>
+      <div class="feat-tag"><i class="ph ph-fire"></i> Şömine</div>
+      <div class="feat-tag"><i class="ph ph-sun"></i> Güneş Enerjisi</div>
+    </div>
+  </div>
+
+  <!-- STICKY CARD -->
+  <div>
+    <div class="sticky-card">
+      <div class="card-price">₺24.500.000</div>
+      <div class="card-sub">KDV Dahil · Tapu Hazır</div>
+      <hr class="card-divider">
+      <div class="card-form">
+        <label>Adınız</label>
+        <input type="text" placeholder="Adınızı girin">
+        <label>Telefon</label>
+        <input type="tel" placeholder="+90 5XX XXX XX XX">
+        <label>Mesajınız</label>
+        <textarea rows="3" placeholder="Bu mülk hakkında bilgi almak istiyorum..."></textarea>
+        <button class="btn-primary">Bilgi Al</button>
+        <a href="https://wa.me/905315976019?text=Merhaba%2C%20Bo%C4%9Faz%20Manzaral%C4%B1%20Villa%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" class="btn-wa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp ile Sor
+        </a>
+      </div>
+      <div class="card-agent">
+        <div class="agent-avatar"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&q=80" alt="Danışman"></div>
+        <div>
+          <div class="agent-name">Kemal Arslan</div>
+          <div class="agent-role">Kıdemli Gayrimenkul Danışmanı</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/905315976019" target="_blank" class="wa-btn" title="WhatsApp ile iletişime geçin">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">LUX<span>EM</span></div>
+      <p class="footer-desc">İstanbul'un en prestijli gayrimenkul danışmanlık şirketi olarak 18 yıldır müşterilerimize hizmet veriyoruz.</p>
+    </div>
+    <div>
+      <p class="footer-heading">Hızlı Erişim</p>
+      <ul class="footer-links">
+        <li><a href="../index.html">Ana Sayfa</a></li>
+        <li><a href="../portfoy/portfoy.html">Portföy</a></li>
+        <li><a href="../hakkimizda/hakkimizda.html">Hakkımızda</a></li>
+        <li><a href="../iletisim/iletisim.html">İletişim</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-heading">Hizmetler</p>
+      <ul class="footer-links">
+        <li><a href="#">Konut Satışı</a></li>
+        <li><a href="#">Ticari Mülk</a></li>
+        <li><a href="#">Kiralama</a></li>
+        <li><a href="#">Yatırım Danışmanlığı</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-heading">İletişim</p>
+      <ul class="footer-links">
+        <li><a href="#"><i class="ph ph-map-pin" style="color:var(--gold); margin-right:8px;"></i>Beşiktaş, İstanbul</a></li>
+        <li><a href="#"><i class="ph ph-phone" style="color:var(--gold); margin-right:8px;"></i>+90 212 000 00 00</a></li>
+        <li><a href="#"><i class="ph ph-envelope" style="color:var(--gold); margin-right:8px;"></i>info@luxem.com.tr</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 LUXEM Gayrimenkul. Tüm hakları saklıdır.</p>
+    <p class="footer-copy">Gizlilik Politikası · Kullanım Koşulları</p>
+  </div>
+</footer>
+</body>
+</html>
